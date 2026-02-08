@@ -1,0 +1,21 @@
+<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="#ff6b35"/>
+  
+  <!-- Basketball lines -->
+  <line x1="256" y1="16" x2="256" y2="496" stroke="#1a1a2e" stroke-width="8"/>
+  <line x1="16" y1="256" x2="496" y2="256" stroke="#1a1a2e" stroke-width="8"/>
+  
+  <!-- Curved lines for basketball texture -->
+  <path d="M 256 16 Q 320 120 320 256 Q 320 392 256 496" stroke="#1a1a2e" stroke-width="8" fill="none"/>
+  <path d="M 256 16 Q 192 120 192 256 Q 192 392 256 496" stroke="#1a1a2e" stroke-width="8" fill="none"/>
+  
+  <path d="M 16 256 Q 120 192 256 192 Q 392 192 496 256" stroke="#1a1a2e" stroke-width="8" fill="none"/>
+  <path d="M 16 256 Q 120 320 256 320 Q 392 320 496 256" stroke="#1a1a2e" stroke-width="8" fill="none"/>
+  
+  <!-- Inner circle for depth -->
+  <circle cx="256" cy="256" r="240" stroke="#1a1a2e" stroke-width="12" fill="none"/>
+  
+  <!-- Multiplication symbol in center -->
+  <text x="256" y="290" font-size="180" font-weight="bold" text-anchor="middle" fill="white" font-family="Arial">×</text>
+</svg>

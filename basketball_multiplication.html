@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏀 כדורסל הכפל - ליגת ה-NBA! 🏀</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="משחק כדורסל מהנה ללימוד לוח הכפל - מקט סל ועד NBA!">
+    <meta name="theme-color" content="#ff6b35">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ליגת הכפל NBA">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial Black', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 50px),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 50px),
+                linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '🏀';
+            position: fixed;
+            font-size: 15em;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .container {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 0 0 8px #ff6b35;
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #ff6b35;
+            z-index: 1;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            border: 4px solid rgba(255, 107, 53, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .container::after {
+            content: '🏀';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 3em;
+            opacity: 0.1;
+            animation: bounce-slow 3s ease-in-out infinite;
+        }
+
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff6b35;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #1a1a2e;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            border: 3px solid #d45a2a;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            border: 3px solid #229954;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            border: 3px solid #a93226;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            border: 3px solid #1f618d;
+        }
+
+        .number-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .number-btn {
+            padding: 25px;
+            font-size: 2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4), inset 0 -3px 10px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #d45a2a;
+            position: relative;
+        }
+
+        .number-btn::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: rgba(0,0,0,0.2);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .number-btn::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(0,0,0,0.2);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .number-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .number-btn:active {
+            transform: scale(0.95);
+        }
+
+        .question-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .question {
+            font-size: 3em;
+            color: #ff6b35;
+            font-weight: 900;
+            margin: 20px 0;
+            animation: bounce-in 0.5s ease-in;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        @keyframes bounce-in {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 15px;
+            border: 4px solid #ff6b35;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #f7931e;
+            margin-bottom: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 900;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 20px;
+            font-size: 2em;
+            text-align: center;
+            border: 4px solid #ff6b35;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-weight: bold;
+            background: white;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #f7931e;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.3);
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: 2em;
+            font-weight: 900;
+            margin: 20px 0;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .feedback.correct {
+            color: #2ecc71;
+            animation: swish 0.6s ease;
+            text-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+        }
+
+        .feedback.wrong {
+            color: #e74c3c;
+            animation: miss 0.5s ease;
+        }
+
+        @keyframes swish {
+            0% { transform: translateY(-30px) scale(0.5); opacity: 0; }
+            50% { transform: translateY(0) scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes miss {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-15px) rotate(-5deg); }
+            75% { transform: translateX(15px) rotate(5deg); }
+        }
+
+        .timer {
+            font-size: 1.8em;
+            color: #e74c3c;
+            font-weight: 900;
+            text-align: center;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #1a1a2e;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 3px solid #ff6b35;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b35 0%, #f7931e 100%);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        .results-summary {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .score-display {
+            font-size: 4em;
+            font-weight: 900;
+            color: #ff6b35;
+            margin: 20px 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .stars {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            width: 100%;
+            margin-top: 15px;
+            border: 3px solid #1a252f;
+        }
+
+        .difficulty-badges {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .badge {
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            text-align: center;
+        }
+
+        .badge.easy {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+        }
+
+        .badge.medium {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+        }
+
+        .badge.hard {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .badge.extreme {
+            background: linear-gradient(135deg, #8e44ad 0%, #5e2a7e 100%);
+            color: white;
+        }
+
+        .badge.selected {
+            border-color: #1a1a2e;
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        .emoji-large {
+            font-size: 5em;
+            margin: 20px 0;
+            text-align: center;
+            animation: trophy-bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes trophy-bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .question {
+                font-size: 2.2em;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+
+            .number-btn {
+                width: 70px;
+                height: 70px;
+                font-size: 1.6em;
+            }
+        }
+
+        /* Floating basketballs animation */
+        .floating-ball {
+            position: fixed;
+            font-size: 3em;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: float 15s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20vh) rotate(180deg);
+            }
+        }
+
+        .floating-ball:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .floating-ball:nth-child(2) { left: 30%; animation-delay: 3s; }
+        .floating-ball:nth-child(3) { left: 50%; animation-delay: 6s; }
+        .floating-ball:nth-child(4) { left: 70%; animation-delay: 9s; }
+        .floating-ball:nth-child(5) { left: 90%; animation-delay: 12s; }
+    </style>
+</head>
+<body>
+    <!-- Floating basketballs for atmosphere -->
+    <div class="floating-ball">🏀</div>
+    <div class="floating-ball">🏀</div>
+    <div class="floating-ball">🏀</div>
+    <div class="floating-ball">🏀</div>
+    <div class="floating-ball">🏀</div>
+
+    <div class="container">
+        <div class="content">
+            <!-- Home Screen -->
+            <div id="homeScreen" class="screen active">
+                <h1>🏀 ליגת הכפל NBA! 🏀</h1>
+                <p class="subtitle">בוא נזרוק כמה סלים! 🔥</p>
+                
+                <div class="button-grid">
+                    <button class="btn btn-success" onclick="startMode('practice')">
+                        <span style="position: relative; z-index: 2;">🏀 אימון חופשי</span>
+                    </button>
+                    <button class="btn btn-warning" onclick="startMode('timed')">
+                        <span style="position: relative; z-index: 2;">⏱️ משחק תחרותי</span>
+                    </button>
+                    <button class="btn btn-info" onclick="showStats()">
+                        <span style="position: relative; z-index: 2;">🏆 טבלת שיאים</span>
+                    </button>
+                    <button class="btn btn-primary" onclick="showSettings()">
+                        <span style="position: relative; z-index: 2;">🔊 הגדרות</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Difficulty Selection Screen -->
+            <div id="difficultyScreen" class="screen">
+                <h1>🎯 בחר רמת קושי</h1>
+                
+                <div class="difficulty-badges">
+                    <div class="badge easy" onclick="selectDifficulty('easy')">
+                        🏀 קט סל<br><small>(2-7)</small>
+                    </div>
+                    <div class="badge medium" onclick="selectDifficulty('medium')">
+                        🔥 ליגת ווינר סל<br><small>(2-10)</small>
+                    </div>
+                    <div class="badge hard" onclick="selectDifficulty('hard')">
+                        ⭐ NBA<br><small>(2-25)</small>
+                    </div>
+                    <div class="badge extreme" onclick="selectDifficulty('extreme')">
+                        💪 ספורטק קרית השרון<br><small>(2-40)</small>
+                    </div>
+                </div>
+
+                <h2 style="text-align: center; margin: 30px 0 20px 0; color: #ff6b35; font-weight: 900;">בחר לוח אימון:</h2>
+                
+                <div class="number-buttons" id="tableButtons">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <button class="btn btn-primary" onclick="selectTable('all')" style="width: 100%; margin-top: 15px;">
+                    <span style="position: relative; z-index: 2;">🏀 כל הלוחות (מעורב)</span>
+                </button>
+
+                <button class="btn back-btn" onclick="showScreen('homeScreen')">
+                    <span style="position: relative; z-index: 2;">🔙 חזרה</span>
+                </button>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="gameScreen" class="screen">
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-label">זריקה</div>
+                        <div class="stat-value" id="currentQuestion">1</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">נקודות</div>
+                        <div class="stat-value" id="score">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">סלים</div>
+                        <div class="stat-value" id="correct">0</div>
+                    </div>
+                </div>
+
+                <div id="timerDisplay" class="timer" style="display: none;"></div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question" id="questionDisplay"></div>
+                    <input type="number" class="answer-input" id="answerInput" placeholder="כמה זה?" autofocus>
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <button class="btn btn-primary" onclick="checkAnswer()" style="width: 100%;">
+                    <span style="position: relative; z-index: 2;">🏀 זרוק!</span>
+                </button>
+
+                <button class="btn back-btn" onclick="endGame()">
+                    <span style="position: relative; z-index: 2;">🏠 סיום משחק</span>
+                </button>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultsScreen" class="screen">
+                <h1>🎉 משחק נגמר!</h1>
+                
+                <div class="emoji-large" id="resultEmoji"></div>
+                
+                <div class="score-display" id="finalScore"></div>
+                
+                <div class="stars" id="starsDisplay"></div>
+
+                <div class="results-summary" id="resultsSummary"></div>
+
+                <button class="btn btn-success" onclick="playAgain()" style="width: 100%; margin-bottom: 10px;">
+                    <span style="position: relative; z-index: 2;">🔄 משחק נוסף</span>
+                </button>
+
+                <button class="btn back-btn" onclick="showScreen('homeScreen')">
+                    <span style="position: relative; z-index: 2;">🏠 חזרה לתפריט</span>
+                </button>
+            </div>
+
+            <!-- Stats Screen -->
+            <div id="statsScreen" class="screen">
+                <h1>🏆 טבלת השיאים שלך</h1>
+                
+                <div id="statsContent" style="margin: 20px 0; text-align: center; font-size: 1.2em; line-height: 2;">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <button class="btn back-btn" onclick="showScreen('homeScreen')">
+                    <span style="position: relative; z-index: 2;">🔙 חזרה</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Basketball Sound Effects using uploaded custom sounds
+        let soundEnabled = true;
+        
+        // Create audio elements for basketball sounds with your custom files
+        const sounds = {
+            swish: new Audio('Voicy_Swish_SFX.mp3'),
+            miss: new Audio('freesound_community-basketball-backboard-83558.mp3'),
+            bounce: new Audio('defense-chant.mp3'),
+            cheer: new Audio('bang-basketball.mp3'),
+            buzzer: new Audio('wow-anime-sound.mp3'),
+            whistle: new Audio('basketball-whistle.mp3')
+        };
+
+        // Set volume levels
+        sounds.swish.volume = 0.7;
+        sounds.miss.volume = 0.6;
+        sounds.bounce.volume = 0.5;
+        sounds.cheer.volume = 0.8;
+        sounds.buzzer.volume = 0.7;
+        sounds.whistle.volume = 0.6;
+
+        // Preload all sounds
+        Object.values(sounds).forEach(sound => {
+            sound.load();
+        });
+
+        function playSound(soundName) {
+            if (!soundEnabled) return;
+            
+            const sound = sounds[soundName];
+            if (sound) {
+                sound.currentTime = 0; // Reset to start
+                sound.play().catch(e => console.log('Sound play failed:', e));
+            }
+        }
+
+        function playSwishSound() {
+            playSound('swish');
+        }
+
+        function playMissSound() {
+            playSound('miss');
+        }
+
+        function playBounceSound() {
+            playSound('bounce');
+        }
+
+        function playCrowdCheer() {
+            playSound('cheer');
+        }
+
+        function playBuzzerSound() {
+            playSound('buzzer');
+        }
+
+        function playWhistleSound() {
+            playSound('whistle');
+        }
+
+        // Game State
+        let gameState = {
+            mode: 'practice', // 'practice' or 'timed'
+            difficulty: 'medium',
+            selectedTable: 'all',
+            currentQuestion: 0,
+            totalQuestions: 10,
+            score: 0,
+            correct: 0,
+            wrong: 0,
+            questions: [],
+            currentAnswer: null,
+            timerInterval: null,
+            timeLeft: 0
+        };
+
+        // Difficulty settings
+        const difficulties = {
+            easy: { min: 2, max: 7 },
+            medium: { min: 2, max: 10 },
+            hard: { min: 2, max: 25 },
+            extreme: { min: 2, max: 40 }
+        };
+
+        // Statistics
+        let stats = JSON.parse(localStorage.getItem('multiplicationStats')) || {
+            totalGames: 0,
+            totalCorrect: 0,
+            totalQuestions: 0,
+            bestScore: 0
+        };
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function startMode(mode) {
+            gameState.mode = mode;
+            showScreen('difficultyScreen');
+            updateTableButtons();
+        }
+
+        function selectDifficulty(difficulty) {
+            gameState.difficulty = difficulty;
+            document.querySelectorAll('.badge').forEach(b => b.classList.remove('selected'));
+            document.querySelector(`.badge.${difficulty}`).classList.add('selected');
+            updateTableButtons();
+        }
+
+        function updateTableButtons() {
+            const container = document.getElementById('tableButtons');
+            container.innerHTML = '';
+            const range = difficulties[gameState.difficulty];
+            
+            for (let i = range.min; i <= range.max; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'number-btn';
+                btn.textContent = i;
+                btn.onclick = () => selectTable(i);
+                container.appendChild(btn);
+            }
+        }
+
+        function selectTable(table) {
+            gameState.selectedTable = table;
+            startGame();
+        }
+
+        function generateQuestions() {
+            const questions = [];
+            const range = difficulties[gameState.difficulty];
+            
+            for (let i = 0; i < gameState.totalQuestions; i++) {
+                let num1, num2;
+                
+                if (gameState.selectedTable === 'all') {
+                    num1 = Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+                    num2 = Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+                } else {
+                    num1 = gameState.selectedTable;
+                    num2 = Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+                }
+                
+                questions.push({
+                    num1: num1,
+                    num2: num2,
+                    answer: num1 * num2
+                });
+            }
+            
+            return questions;
+        }
+
+        function startGame() {
+            gameState.currentQuestion = 0;
+            gameState.score = 0;
+            gameState.correct = 0;
+            gameState.wrong = 0;
+            gameState.questions = generateQuestions();
+            
+            playWhistleSound(); // Whistle to start the game
+            
+            if (gameState.mode === 'timed') {
+                gameState.timeLeft = 60; // 60 seconds per question
+                document.getElementById('timerDisplay').style.display = 'block';
+                startTimer();
+            } else {
+                document.getElementById('timerDisplay').style.display = 'none';
+            }
+            
+            showScreen('gameScreen');
+            displayQuestion();
+        }
+
+        function startTimer() {
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+            }
+            
+            gameState.timerInterval = setInterval(() => {
+                gameState.timeLeft--;
+                updateTimerDisplay();
+                
+                if (gameState.timeLeft <= 5 && gameState.timeLeft > 0) {
+                    playBounceSound();
+                }
+                
+                if (gameState.timeLeft <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    playBuzzerSound();
+                    showFeedback('⏰ הזמן נגמר! צפירה!', 'wrong');
+                    setTimeout(() => nextQuestion(), 1500);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timerDisplay');
+            display.textContent = `⏱️ זמן: ${gameState.timeLeft} שניות`;
+            
+            if (gameState.timeLeft <= 10) {
+                display.style.color = '#e74c3c';
+                display.style.animation = 'pulse 0.5s infinite';
+            }
+        }
+
+        function displayQuestion() {
+            const q = gameState.questions[gameState.currentQuestion];
+            gameState.currentAnswer = q.answer;
+            
+            playBounceSound(); // Ball bounce sound for new question
+            
+            document.getElementById('questionDisplay').textContent = `${q.num1} × ${q.num2} = ?`;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('answerInput').focus();
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('feedback').className = 'feedback';
+            
+            document.getElementById('currentQuestion').textContent = gameState.currentQuestion + 1;
+            document.getElementById('score').textContent = gameState.score;
+            document.getElementById('correct').textContent = gameState.correct;
+            
+            const progress = ((gameState.currentQuestion) / gameState.totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            if (gameState.mode === 'timed') {
+                gameState.timeLeft = 60;
+                startTimer();
+            }
+        }
+
+        function checkAnswer() {
+            const userAnswer = parseInt(document.getElementById('answerInput').value);
+            
+            if (isNaN(userAnswer)) {
+                showFeedback('⚠️ הכנס מספר!', 'wrong');
+                playBounceSound();
+                return;
+            }
+            
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+            }
+            
+            if (userAnswer === gameState.currentAnswer) {
+                gameState.correct++;
+                gameState.score += 10;
+                
+                const praises = [
+                    '🏀 סל! SWISH!',
+                    '🔥 3 נקודות!',
+                    '💪 סל מדהים!',
+                    '⭐ זריקה מושלמת!',
+                    '🎯 בול סל!',
+                    '🏆 כמו המקצוענים!',
+                    '🌟 זריקת ענק!',
+                    '💫 סל נקי!'
+                ];
+                
+                playSwishSound();
+                showFeedback(praises[Math.floor(Math.random() * praises.length)], 'correct');
+            } else {
+                gameState.wrong++;
+                playMissSound();
+                showFeedback(`❌ החטאת! התשובה: ${gameState.currentAnswer}`, 'wrong');
+            }
+            
+            setTimeout(() => nextQuestion(), 2000);
+        }
+
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = `feedback ${type}`;
+        }
+
+        function nextQuestion() {
+            gameState.currentQuestion++;
+            
+            if (gameState.currentQuestion >= gameState.totalQuestions) {
+                endGame();
+            } else {
+                displayQuestion();
+            }
+        }
+
+        function endGame() {
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+            }
+            
+            updateStats();
+            showResults();
+        }
+
+        function updateStats() {
+            stats.totalGames++;
+            stats.totalCorrect += gameState.correct;
+            stats.totalQuestions += gameState.totalQuestions;
+            
+            if (gameState.score > stats.bestScore) {
+                stats.bestScore = gameState.score;
+            }
+            
+            localStorage.setItem('multiplicationStats', JSON.stringify(stats));
+        }
+
+        function showResults() {
+            const percentage = (gameState.correct / gameState.totalQuestions) * 100;
+            
+            document.getElementById('finalScore').textContent = `${gameState.correct}/${gameState.totalQuestions} סלים`;
+            
+            let emoji, stars, soundPlayed = false;
+            if (percentage === 100) {
+                emoji = '🏆';
+                stars = '⭐⭐⭐';
+                playCrowdCheer();
+                soundPlayed = true;
+            } else if (percentage >= 80) {
+                emoji = '🏀';
+                stars = '⭐⭐';
+                if (!soundPlayed) playCrowdCheer();
+                soundPlayed = true;
+            } else if (percentage >= 60) {
+                emoji = '💪';
+                stars = '⭐';
+            } else {
+                emoji = '🎯';
+                stars = '';
+            }
+            
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('starsDisplay').textContent = stars;
+            
+            let message = '';
+            if (percentage === 100) {
+                message = 'משחק מושלם! אתה MVP! 🏆🔥';
+            } else if (percentage >= 80) {
+                message = 'משחק מעולה! כמעט מושלם! 👏🏀';
+            } else if (percentage >= 60) {
+                message = 'התחלה טובה! עוד קצת אימון! 💪';
+            } else {
+                message = 'כל התחלה קשה! בוא נתרגל עוד! 🎯';
+            }
+            
+            document.getElementById('resultsSummary').innerHTML = `
+                <p style="font-size: 1.3em; margin: 20px 0; font-weight: bold;">${message}</p>
+                <p style="font-size: 1.1em;">זרקת <strong>${gameState.correct}</strong> סלים מתוך ${gameState.totalQuestions} זריקות</p>
+                <p style="font-size: 1.1em;">החטאת <strong>${gameState.wrong}</strong> זריקות</p>
+                <p style="font-size: 1.2em; color: #ff6b35; font-weight: bold;">נקודות: <strong>${gameState.score}</strong></p>
+            `;
+            
+            showScreen('resultsScreen');
+        }
+
+        function playAgain() {
+            startGame();
+        }
+
+        function showStats() {
+            const accuracy = stats.totalQuestions > 0 
+                ? Math.round((stats.totalCorrect / stats.totalQuestions) * 100) 
+                : 0;
+            
+            document.getElementById('statsContent').innerHTML = `
+                <div style="background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); padding: 20px; border-radius: 15px; margin: 15px 0; color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                    <p style="font-size: 1.1em;">🏀 <strong>משחקים ששיחקת:</strong> ${stats.totalGames}</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); padding: 20px; border-radius: 15px; margin: 15px 0; color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                    <p style="font-size: 1.1em;">🎯 <strong>סלים שהכנסת:</strong> ${stats.totalCorrect} מתוך ${stats.totalQuestions}</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); padding: 20px; border-radius: 15px; margin: 15px 0; color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                    <p style="font-size: 1.1em;">📈 <strong>אחוז הצלחה:</strong> ${accuracy}%</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); padding: 20px; border-radius: 15px; margin: 15px 0; color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                    <p style="font-size: 1.1em;">🏆 <strong>שיא נקודות:</strong> ${stats.bestScore}</p>
+                </div>
+            `;
+            
+            showScreen('statsScreen');
+        }
+
+        function showSettings() {
+            const currentState = soundEnabled ? 'מופעלים' : 'מושתקים';
+            const newState = soundEnabled ? 'להשתיק' : 'להפעיל';
+            
+            if (confirm(`צלילים כרגע ${currentState}.\n\nרוצה ${newState} את הצלילים?`)) {
+                soundEnabled = !soundEnabled;
+                const status = soundEnabled ? 'הצלילים הופעלו! 🔊' : 'הצלילים הושתקו 🔇';
+                alert(status);
+            }
+        }
+
+        // Allow Enter key to submit answer
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('answerInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkAnswer();
+                }
+            });
+            
+            // Register Service Worker for PWA
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registered successfully:', registration);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            }
+            
+            // Show install prompt for PWA
+            let deferredPrompt;
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                
+                // Show install button after a few seconds if not already installed
+                setTimeout(() => {
+                    if (deferredPrompt && !window.matchMedia('(display-mode: standalone)').matches) {
+                        if (confirm('האם ברצונך להתקין את האפליקציה במסך הבית? 🏀\n\nהאפליקציה תעבוד גם בלי אינטרנט!')) {
+                            deferredPrompt.prompt();
+                            deferredPrompt.userChoice.then((choiceResult) => {
+                                if (choiceResult.outcome === 'accepted') {
+                                    console.log('User accepted the install prompt');
+                                }
+                                deferredPrompt = null;
+                            });
+                        }
+                    }
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
